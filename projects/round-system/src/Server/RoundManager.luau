@@ -132,26 +132,48 @@ local function getSpawnPoints(map)
     return spawnPoints
 end
 
+
 local function loadCharacter(player)
-    if player.Character then
-        local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
+    local character = player.Character
+
+    if character then
+        local humanoid = character:FindFirstChildOfClass("Humanoid")
 
         if humanoid and humanoid.Health > 0 then
-            return player.Character
+            return character
         end
     end
 
-    local success, result = pcall(function()
-        return player:LoadCharacterAsync()
+    local success, err = pcall(function()
+        player:LoadCharacterAsync()
     end)
 
     if not success then
-        warn("[RoundManager] Character load failed:", player.Name, result)
+        warn("[RoundManager] Character load failed:", player.Name, err)
         return nil
     end
 
-    return result
+    -- Wait for the newly loaded character.
+    local deadline = os.clock() + 10
+
+    repeat
+        character = player.Character
+
+        if character then
+            local humanoid = character:FindFirstChildOfClass("Humanoid")
+
+            if humanoid and humanoid.Health > 0 then
+                return character
+            end
+        end
+
+        task.wait(0.1)
+    until os.clock() >= deadline
+
+    warn("[RoundManager] Character loading timed out:", player.Name)
+    return nil
 end
+
 
 local function teleportPlayer(player, spawnPoint)
     local character = player.Character
