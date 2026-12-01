@@ -1,62 +1,51 @@
+
 # Round Management System
 
-A modular, server-side round management framework developed using Roblox.
-
-## Overview
-
-This project is a reusable round management system designed for multiplayer Roblox experiences.
-
-It handles the core gameplay loop, including player requirements, intermissions, map selection, player spawning, round timers, and win conditions.
+A modular round management framework built using Roblox.
 
 ## Features
 
-- Configurable minimum player requirements
-- Automated intermission system
+- Automated intermissions
+- Minimum player requirements
 - Random map selection
 - Dynamic player spawning
-- Server-side round management
+- Round timers
 - Player elimination tracking
-- Automatic round completion
-- Map cleanup
-  
+- Winner detection
+- Automatic map cleanup
 
-## Configuration
+## Architecture
 
-The system supports configurable settings, including:
-
-- Minimum players
-- Intermission duration
-- Round duration
-- Map folder
-- Lobby spawn location
+```text
+round-system/
+├── README.md
+└── src/
+    ├── Server/
+    │   ├── RoundManager.luau
+    │   └── Bootstrap.server.luau
+    └── Shared/
+        └── RoundConfig.luau
+```
 
 ## Installation
 
-1. Place the RoundManager ModuleScript inside ServerScriptService.
-2. Place the Bootstrap Script inside ServerScriptService.
-3. Place RoundConfig inside ReplicatedStorage/Shared.
-4. Create a Maps folder inside ServerStorage.
-5. Add map models containing a SpawnPoints folder.
-6. Create a LobbySpawn part inside Workspace.
+1. Place RoundManager in ServerScriptService.
+2. Place Bootstrap in ServerScriptService.
+3. Place RoundConfig in ReplicatedStorage/Shared.
+4. Create a Maps folder in ServerStorage.
+5. Add map Models with SpawnPoints folders.
+6. Create LobbySpawn in Workspace.
 
 ## Testing
 
-Verify:
-- Player requirements
-- Intermission transitions
-- Map selection
-- Player spawning
-- Elimination handling
-- Round completion
-- Map cleanup
-
-## Screenshots
-
-Screenshots and gameplay demonstrations will be added here.
+Use Roblox Studio's Start Server feature
+to test with multiple clients.
 
 ## Development Status
 
-Initial Implementation, no extra work done.
+Version: 1.0.0
+Status: Initial implementation
 
-**Microwaves** | 
-Roblox Developer | Luau Scripting
+## Author
+
+Microwaves
