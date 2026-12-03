@@ -12,11 +12,9 @@ I'm interested in collaborating with Roblox development teams and contributing t
 
 ## About Me
 
-- Roblox developer specializing in Luau scripting.
+- Roblox developer specializing in scripting.
 - Interested in modular and reusable code architecture.
-- Focused on server-authoritative gameplay systems.
 - Interested in multiplayer mechanics and backend development.
-- Always looking to improve code quality and development practices.
 
 ## Featured Projects
 
@@ -36,9 +34,9 @@ I'm interested in collaborating with Roblox development teams and contributing t
 
 ---
 
-## Development Principles
+## Development Goals
 
-I aim to write code that follows these principles:
+I aim to write code that follows these goals:
 
 - **Modularity:** Systems should be reusable and easy to extend.
 - **Readability:** Code should be understandable and consistently organized.
@@ -47,8 +45,6 @@ I aim to write code that follows these principles:
 - **Performance:** Be mindful of expensive operations, connections, and unnecessary work.
 
 ## Collaboration
-
-I'm interested in joining Roblox development teams, collaborating with other developers, and contributing to existing projects.
 
 For development inquiries:
 
